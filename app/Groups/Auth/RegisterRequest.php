@@ -29,7 +29,6 @@ class RegisterRequest extends FormRequest
                 'required',
                 'string',
                 'email',
-                'max:255',
                 'unique:users',
             ],
             'password' => [

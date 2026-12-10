@@ -91,12 +91,11 @@ class RegisterRulesTest extends TestCase
             ]));
     }
 
-    public function testEmailMaxStringRule(): void
+    public function testEmailEmailLengthLimitRule(): void
     {
-        $this->request(['email' => str_repeat('a', 256).'@example.com'])
-            ->assertJsonPath('errors.email', __('validation.max.string', [
+        $this->request(['email' => str_repeat('a', 243).'@example.com'])
+            ->assertJsonPath('errors.email', __('validation.email', [
                 'attribute' => 'email',
-                'max' => 255,
             ]));
     }
 
